@@ -12,9 +12,9 @@ interface Props {
 const DashboardLayout = async ({ children }: Props) => {
   const user = await currentUser();
 
-  // if (!user) {
-  //   redirect("/auth/signin");
-  // }
+  if (!user) {
+    redirect("/auth/signin");
+  }
 
   const dbUser = await db.user.findUnique({
     where: {
